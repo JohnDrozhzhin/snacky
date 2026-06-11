@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Snacky — Free Food, Delivered.</title>
+<meta name="description" content="Snacky partners with your favorite restaurants to bring you free meals. Claim your reward today." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #121826;
+    --panel-2: #161e2e;
+    --text: #eef2f8;
+    --muted: #9aa6bb;
+    --brand: #ff5a1f;
+    --brand-2: #ffb01f;
+    --line: rgba(255,255,255,0.08);
+    --radius: 18px;
+    --shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, rgba(255,90,31,0.18), transparent 60%),
+                radial-gradient(900px 500px at -10% 10%, rgba(255,176,31,0.12), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* NAV */
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(11,15,23,0.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; letter-spacing: -0.5px; }
+  .logo .mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    display: grid; place-items: center; font-size: 20px;
+    box-shadow: 0 6px 18px rgba(255,90,31,0.5);
+  }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { color: var(--muted); font-weight: 500; font-size: 15px; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    cursor: pointer; border: none; font-family: inherit; font-weight: 700;
+    border-radius: 999px; transition: transform .15s ease, box-shadow .2s ease, filter .2s;
+  }
+  .btn:active { transform: translateY(1px) scale(0.99); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    color: #1a1205; padding: 12px 22px; font-size: 15px;
+    box-shadow: 0 10px 26px rgba(255,90,31,0.45);
+  }
+  .btn-primary:hover { filter: brightness(1.05); box-shadow: 0 14px 32px rgba(255,90,31,0.6); }
+  .nav-cta { font-size: 14px; padding: 10px 18px; }
+  @media (max-width: 720px){ .nav-links a:not(.nav-cta){ display:none; } }
+
+  /* BANNER */
+  .ticker {
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
+    color: #1a1205; font-weight: 700; font-size: 14px; text-align: center;
+    padding: 9px 16px; letter-spacing: 0.2px;
+  }
+
+  /* HERO */
+  .hero { padding: 86px 0 56px; text-align: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--panel); border: 1px solid var(--line);
+    color: var(--muted); font-size: 13px; font-weight: 600;
+    padding: 7px 14px; border-radius: 999px; margin-bottom: 26px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 0 4px rgba(46,204,113,0.18); }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 72px); font-weight: 900; line-height: 1.02;
+    letter-spacing: -2px; margin-bottom: 22px;
+  }
+  .hero h1 .grad { background: linear-gradient(135deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.sub { font-size: clamp(17px, 2.4vw, 21px); color: var(--muted); max-width: 620px; margin: 0 auto 36px; }
+  .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-lg { padding: 16px 34px; font-size: 17px; }
+  .btn-ghost { background: var(--panel); color: var(--text); border: 1px solid var(--line); }
+  .btn-ghost:hover { background: var(--panel-2); }
+  .trust { margin-top: 40px; color: var(--muted); font-size: 13px; display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; }
+  .stars { color: var(--brand-2); letter-spacing: 2px; }
+
+  /* OFFERS */
+  .section { padding: 60px 0; }
+  .section-head { text-align: center; margin-bottom: 44px; }
+  .section-head h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -1px; }
+  .section-head p { color: var(--muted); margin-top: 12px; font-size: 17px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  @media (max-width: 760px){ .grid { grid-template-columns: 1fr; } }
+  .card {
+    position: relative; overflow: hidden; cursor: pointer;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 30px; transition: transform .2s ease, border-color .2s, box-shadow .25s;
+  }
+  .card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.18); box-shadow: var(--shadow); }
+  .card .accent { position: absolute; inset: 0 auto 0 0; width: 5px; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .brandmark { display: flex; align-items: center; gap: 13px; }
+  .brandmark .ic {
+    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+    font-weight: 900; font-size: 22px; color: #fff;
+  }
+  .brandmark .name { font-weight: 800; font-size: 19px; }
+  .brandmark .name small { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
+  .value-tag { font-weight: 800; font-size: 14px; background: rgba(46,204,113,0.14); color: #2ecc71; padding: 6px 12px; border-radius: 999px; }
+  .card p.desc { color: var(--muted); font-size: 15px; margin-bottom: 22px; min-height: 44px; }
+  .claim-btn {
+    width: 100%; padding: 14px; font-size: 16px; font-weight: 800; color: #fff;
+    border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 9px;
+  }
+  .claim-btn:hover { filter: brightness(1.08); }
+
+  /* HOW IT WORKS */
+  .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  @media (max-width: 760px){ .steps { grid-template-columns: 1fr; } }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .step .num { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#1a1205; font-weight:900; display:grid; place-items:center; margin-bottom:16px; }
+  .step h3 { font-size: 18px; margin-bottom: 8px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* TESTIMONIALS */
+  .quotes { display:grid; grid-template-columns: repeat(3,1fr); gap:22px; }
+  @media (max-width: 760px){ .quotes { grid-template-columns: 1fr; } }
+  .quote { background: var(--panel); border:1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .quote .stars { font-size: 15px; margin-bottom: 12px; }
+  .quote p { font-size: 15px; margin-bottom: 18px; }
+  .who { display:flex; align-items:center; gap:12px; }
+  .who .av { width:42px; height:42px; border-radius:50%; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display:grid; place-items:center; font-weight:800; color:#1a1205; }
+  .who b { font-size:14px; } .who small { display:block; color:var(--muted); font-size:13px; }
+
+  /* CTA strip */
+  .cta-strip { text-align:center; background: linear-gradient(135deg, rgba(255,90,31,0.16), rgba(255,176,31,0.10)); border:1px solid var(--line); border-radius: 26px; padding: 56px 24px; }
+  .cta-strip h2 { font-size: clamp(28px,4.5vw,44px); font-weight:900; letter-spacing:-1px; margin-bottom:14px; }
+  .cta-strip p { color: var(--muted); font-size:18px; margin-bottom:30px; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--line); margin-top: 70px; padding: 46px 0 60px; color: var(--muted); }
+  .foot-grid { display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; margin-bottom:34px; }
+  .foot-col h4 { color: var(--text); font-size:14px; margin-bottom:14px; text-transform:uppercase; letter-spacing:1px; }
+  .foot-col a { display:block; font-size:14px; margin-bottom:9px; color:var(--muted); }
+  .foot-col a:hover { color: var(--text); }
+  .legal { font-size: 12px; line-height:1.7; border-top:1px solid var(--line); padding-top:22px; }
+</style>
+</head>
+<body>
+
+  <div class="ticker">⚡ LIMITED TIME — Snacky is covering your next meal. Offers refresh in <span id="count">14:59</span></div>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="logo"><span class="mark">🍔</span> Snacky</div>
+      <nav class="nav-links">
+        <a href="#offers">Offers</a>
+        <a href="#how">How it works</a>
+        <a href="#reviews">Reviews</a>
+        <a class="btn btn-primary nav-cta" data-claim>Claim free food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="pill"><span class="dot"></span> 2,184 meals claimed in the last hour</span>
+      <h1>Your next meal is <span class="grad">on us.</span></h1>
+      <p class="sub">Snacky partners with the restaurants you already love to deliver free food, straight to your door. No catch. Just tap, claim, and eat.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" data-claim>Claim your free meal →</button>
+        <a href="#how" class="btn btn-ghost btn-lg">See how it works</a>
+      </div>
+      <div class="trust">
+        <span><span class="stars">★★★★★</span> 4.9 / 5 from 38,000+ foodies</span>
+        <span>🔒 100% free to join</span>
+        <span>🚚 Delivered in under 30 min</span>
+      </div>
+    </section>
+
+    <section class="section wrap" id="offers">
+      <div class="section-head">
+        <h2>Pick your free reward</h2>
+        <p>Four partners. Four free meals. Tap a card to claim yours.</p>
+      </div>
+      <div class="grid">
+
+        <div class="card" data-claim>
+          <div class="accent" style="background:#e51636"></div>
+          <div class="card-top">
+            <div class="brandmark">
+              <div class="ic" style="background:#e51636">C</div>
+              <div class="name">Chick-fil-A <small>Free Chicken Sandwich Meal</small></div>
+            </div>
+            <span class="value-tag">$12 value</span>
+          </div>
+          <p class="desc">The original chicken sandwich, waffle fries, and a drink — completely free on Snacky.</p>
+          <button class="claim-btn" style="background:#e51636" data-claim>Claim free Chick-fil-A 🍗</button>
+        </div>
+
+        <div class="card" data-claim>
+          <div class="accent" style="background:#a81612"></div>
+          <div class="card-top">
+            <div class="brandmark">
+              <div class="ic" style="background:#451804">🌯</div>
+              <div class="name">Chipotle <small>Free Burrito or Bowl</small></div>
+            </div>
+            <span class="value-tag">$14 value</span>
+          </div>
+          <p class="desc">Build your own burrito or bowl — double protein, guac included, on the house.</p>
+          <button class="claim-btn" style="background:#a81612" data-claim>Claim free Chipotle 🌯</button>
+        </div>
+
+        <div class="card" data-claim>
+          <div class="accent" style="background:#06c167"></div>
+          <div class="card-top">
+            <div class="brandmark">
+              <div class="ic" style="background:#06c167">U</div>
+              <div class="name">Uber Eats <small>$25 Delivery Credit</small></div>
+            </div>
+            <span class="value-tag">$25 value</span>
+          </div>
+          <p class="desc">Order from anywhere on Uber Eats and Snacky picks up the tab — $25 in free credit.</p>
+          <button class="claim-btn" style="background:#06c167; color:#06231a" data-claim>Claim Uber Eats credit 🛵</button>
+        </div>
+
+        <div class="card" data-claim>
+          <div class="accent" style="background:#ff3008"></div>
+          <div class="card-top">
+            <div class="brandmark">
+              <div class="ic" style="background:#ff3008">D</div>
+              <div class="name">DoorDash <small>$25 DashPass Credit</small></div>
+            </div>
+            <span class="value-tag">$25 value</span>
+          </div>
+          <p class="desc">Free delivery plus $25 toward anything on DoorDash. Dessert run, anyone?</p>
+          <button class="claim-btn" style="background:#ff3008" data-claim>Claim DoorDash credit 🚗</button>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section wrap" id="how">
+      <div class="section-head">
+        <h2>How Snacky works</h2>
+        <p>Free food in three ridiculously easy steps.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Pick a partner</h3><p>Choose from Chick-fil-A, Chipotle, Uber Eats, or DoorDash above.</p></div>
+        <div class="step"><div class="num">2</div><h3>Tap to claim</h3><p>One tap unlocks your reward — no card, no fees, no nonsense.</p></div>
+        <div class="step"><div class="num">3</div><h3>Eat happy</h3><p>Your free meal is on the way. Welcome to the Snacky life.</p></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="reviews">
+      <div class="section-head">
+        <h2>People are eating well</h2>
+        <p>Don't take our word for it.</p>
+      </div>
+      <div class="quotes">
+        <div class="quote"><div class="stars">★★★★★</div><p>"I genuinely did not believe it until the burrito showed up. Snacky is unreal."</p><div class="who"><div class="av">JM</div><div><b>Jordan M.</b><small>Austin, TX</small></div></div></div>
+        <div class="quote"><div class="stars">★★★★★</div><p>"Free Chick-fil-A on a Tuesday? My week is made. Telling everyone."</p><div class="who"><div class="av">AP</div><div><b>Aisha P.</b><small>Atlanta, GA</small></div></div></div>
+        <div class="quote"><div class="stars">★★★★★</div><p>"Used my Uber Eats credit twice already. This is the best app I've never paid for."</p><div class="who"><div class="av">DL</div><div><b>Derek L.</b><small>Seattle, WA</small></div></div></div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="cta-strip">
+        <h2>Hungry yet?</h2>
+        <p>Your free meal is one tap away. Offers won't last.</p>
+        <button class="btn btn-primary btn-lg" data-claim>Claim my free food now →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-col" style="max-width:280px">
+          <div class="logo" style="margin-bottom:14px"><span class="mark">🍔</span> Snacky</div>
+          <p style="font-size:14px">Free food, delivered. Bringing you and your favorite restaurants together, one meal at a time.</p>
+        </div>
+        <div class="foot-col"><h4>Partners</h4><a data-claim>Chick-fil-A</a><a data-claim>Chipotle</a><a data-claim>Uber Eats</a><a data-claim>DoorDash</a></div>
+        <div class="foot-col"><h4>Company</h4><a data-claim>About</a><a data-claim>Careers</a><a data-claim>Press</a><a data-claim>Blog</a></div>
+        <div class="foot-col"><h4>Support</h4><a data-claim>Help Center</a><a data-claim>Contact</a><a data-claim>Terms</a><a data-claim>Privacy</a></div>
+      </div>
+      <div class="legal">
+        © 2026 Snacky Inc. All rights reserved. Snacky is a parody/demo project and is not affiliated with, endorsed by, or sponsored by Chick-fil-A, Chipotle, Uber Eats, or DoorDash. All trademarks belong to their respective owners. Offers shown are for entertainment purposes only.
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Every "claim" element leads here.
+  var DESTINATION = "https://www.youtube.com/shorts/R1IrKtP7pDE";
+  document.querySelectorAll('[data-claim]').forEach(function(el){
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = DESTINATION;
+    });
+  });
+
+  // Cosmetic countdown timer for that "professional urgency".
+  var total = 14 * 60 + 59;
+  var c = document.getElementById('count');
+  setInterval(function(){
+    if (total <= 0) total = 14 * 60 + 59;
+    total--;
+    var m = Math.floor(total / 60), s = total % 60;
+    c.textContent = m + ':' + (s < 10 ? '0' + s : s);
+  }, 1000);
+</script>
+</body>
+</html>
